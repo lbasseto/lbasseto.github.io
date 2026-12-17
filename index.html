@@ -79,6 +79,15 @@
       align-items: center;
       gap: 16px;
     }
+    .game-icon-link {
+      display: block;
+      border-radius: 22.5%;
+      transition: transform 0.2s ease;
+    }
+    .game-icon-link:hover,
+    .game-icon-link:focus-visible {
+      transform: scale(1.03);
+    }
     .game-icon {
       width: 96px;
       height: 96px;
@@ -124,7 +133,9 @@
 
     <ul class="games" aria-label="Games">
       <li class="game">
-        <img class="game-icon" src="number-drop-icon.png" alt="PLUSMINUS: Number Drop" width="256" height="256">
+        <a class="game-icon-link" href="https://apps.apple.com/us/app/plusminus-number-drop/id6831210597" rel="noopener">
+          <img class="game-icon" src="number-drop-icon.png" alt="PLUSMINUS: Number Drop on the App Store" width="256" height="256">
+        </a>
         <h2 class="game-title">PLUSMINUS: Number Drop</h2>
       </li>
     </ul>
