@@ -111,6 +111,11 @@ var CONFIG = {"app_store":"https://apps.apple.com/app/id6831210597","play_store"
 var NETWORK = "preview";
 
 // ---- The install button: each ad network has its own call.
+function openStore(url) {
+  if (/iphone|ipad|ipod|android/i.test(navigator.userAgent)) { window.location.href = url; return; }
+  var opened = window.open(url, "_blank");
+  if (!opened) window.location.href = url;
+}
 function install() {
   var android = /android/i.test(navigator.userAgent);
   var url = android && CONFIG.play_store ? CONFIG.play_store : CONFIG.app_store;
@@ -119,8 +124,8 @@ function install() {
     else if (NETWORK === "google") window.ExitApi.exit();
     else if (NETWORK === "tiktok") (window.playableSDK ? window.playableSDK.openAppStore() : window.openAppStore());
     else if (NETWORK === "mraid" && window.mraid) window.mraid.open(url);
-    else window.open(url, "_blank");
-  } catch (error) { window.open(url, "_blank"); }
+    else openStore(url);
+  } catch (error) { openStore(url); }
 }
 
 // ---- The look: the game's colours (game/scenes/palette.gd, cube.gdshaderinc, look.gd, backdrop.gd) as the phone draws them.
