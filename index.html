@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>studio ailiers</title>
-  <meta name="description" content="studio ailiers — PLUSMINUS: Number Drop.">
+  <meta name="description" content="studio ailiers — PLUSMINUS: Number Drop, Tiny Builders 3D.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="wing.svg" type="image/svg+xml">
   <style>
@@ -33,7 +33,7 @@
     }
     main {
       min-height: 100vh;
-      max-width: 560px;
+      max-width: 720px;
       margin: 0 auto;
       padding: 64px 24px 48px;
       display: flex;
@@ -67,17 +67,18 @@
     .games {
       list-style: none;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      flex-wrap: nowrap;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: flex-start;
       justify-content: center;
-      gap: 48px 64px;
+      gap: 48px 72px;
     }
     .game {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 16px;
+      min-width: 240px;
     }
     .game-icon-link {
       display: block;
@@ -94,12 +95,35 @@
       border-radius: 22.5%;
       display: block;
     }
+    .game-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
     .game-title {
       font-size: 1.15rem;
       font-weight: 400;
       letter-spacing: 0.2em;
       padding-left: 0.2em;
       color: #d8d8d8;
+    }
+    .game-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: #5e5e5e;
+    }
+    .game-links a,
+    .game-status {
+      padding: 6px 2px;
+    }
+    .game-status {
+      font-style: italic;
     }
     footer {
       margin-top: 8px;
@@ -136,7 +160,23 @@
         <a class="game-icon-link" href="play/">
           <img class="game-icon" src="number-drop-icon.png" alt="Play PLUSMINUS: Number Drop" width="256" height="256">
         </a>
-        <h2 class="game-title">PLUSMINUS: Number Drop</h2>
+        <div class="game-meta">
+          <h2 class="game-title">PLUSMINUS: Number Drop</h2>
+          <nav class="game-links" aria-label="PLUSMINUS: Number Drop platforms">
+            <a href="https://apps.apple.com/us/app/plusminus-number-drop/id6831210597" rel="noopener">ios</a>
+            <span aria-hidden="true">&middot;</span>
+            <a href="https://play.google.com/store/apps/details?id=com.louisbasseto.numberdrop" rel="noopener">android</a>
+          </nav>
+        </div>
+      </li>
+      <li class="game">
+        <img class="game-icon" src="tiny-builders-icon.png" alt="Tiny Builders 3D" width="256" height="256">
+        <div class="game-meta">
+          <h2 class="game-title">Tiny Builders 3D</h2>
+          <div class="game-links">
+            <span class="game-status">coming soon</span>
+          </div>
+        </div>
       </li>
     </ul>
 
