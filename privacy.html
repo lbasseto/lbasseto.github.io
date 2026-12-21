@@ -139,7 +139,7 @@
     <header>
       <a class="back-link" href="index.html">&larr; studio ailiers</a>
       <h1>Privacy Policy</h1>
-      <p class="meta">studio ailiers &middot; Last updated: November 30, 2026</p>
+      <p class="meta">studio ailiers &middot; Last updated: December 22, 2026</p>
     </header>
 
     <section>
@@ -230,8 +230,9 @@
       <p>
         <strong>PLUSMINUS: Number Drop</strong> (Number Drop, for short) runs on iPhone, iPad and Android. It uses Google
         AdMob and Google UMP for ads and consent, Google Analytics for Firebase and Firebase Remote Config for the
-        game's measures, Apple StoreKit 2 (iPhone) and Google Play Billing (Android) for in-app purchases, and Apple
-        Game Center (iPhone) and Google Play Games (Android) for leaderboards, achievements and challenges.
+        game's measures and ad campaign attribution, Apple StoreKit 2 (iPhone/iPad) and Google Play Billing (Android) for
+        in-app purchases, Apple StoreKit and Google Play In-App Review for optional rating prompts, and Apple Game Center
+        (iPhone/iPad) and Google Play Games (Android) for leaderboards, achievements and challenges.
       </p>
 
       <h3>Ads (Google AdMob)</h3>
@@ -249,32 +250,37 @@
         ask for it.
       </p>
 
-      <h3>The game's measures (Google Analytics for Firebase &amp; Firebase Remote Config)</h3>
+      <h3>The game's measures &amp; attribution (Google Analytics for Firebase &amp; Firebase Remote Config)</h3>
       <p>
         Where consent is required (the EEA, the UK and Switzerland), the game sends nothing to Firebase until you agree
         in Google's consent form; elsewhere it starts once the game has checked with Google that no consent is
         required. Before then, and whenever consent is refused or withdrawn, events are dropped, never kept for later.
+        Consent Mode v2 signals (analytics storage, ad storage, ad user data, and ad personalization) follow your
+        choices in Google's consent form.
       </p>
       <p>
         The events say how the game is played: levels started and finished, with their result, the moves used and
         left, the stars and the jokers used; the cubes tapped in each level, in order; the highest level reached;
         tutorial steps; running out of lives; rewarded ads offered and watched; visits to the shop, jokers bought with
-        coins, and purchases made in the shop, with the product and the way the shop was opened; and the daily
-        challenge's streak. They hold numbers and the
-        game's own short labels, never anything you type. Firebase adds its own events (first open, sessions, screens
-        viewed), reads the stores' in-app purchases to count them, and, through its link to AdMob, reports what each
-        ad earned.
+        coins, and purchases made in the shop, with the product and the way the shop was opened; rating prompts; and the
+        daily challenge's streak. They hold numbers and the game's own short labels, never anything you type. Firebase
+        adds its own events (first open, sessions, screens viewed), reads the stores' in-app purchases to count them,
+        and, through its link to AdMob, reports what each ad earned.
       </p>
       <p>
-        All of it is tied to a random ID Firebase makes for this installation, never to your name, an account or the
-        advertising ID (the measures never read the iOS IDFA or the Android advertising ID), and it is not used to
-        track you across other companies' apps or websites. We read these measures as totals, and sometimes one installation's history under its random ID, only to understand how the game is played. Google derives an approximate location from your IP
-        address, and receives your device's model, system and language. Analytics event data is retained for up to
-        14 months.
+        We use these measures both to understand how the game is played and, where you consent, to measure and improve
+        our own advertising campaigns (for example via Google Ads, Apple SKAdNetwork / Apple Ads attribution on iOS, and
+        the Google Play Install Referrer on Android). On iOS, Firebase Analytics accesses the Apple Identifier for
+        Advertisers (IDFA) only if you grant permission in Apple's App Tracking Transparency (ATT) prompt; otherwise it
+        relies on app-scoped identifiers and privacy-preserving SKAdNetwork signals. On Android, Firebase Analytics does
+        not read the Android advertising ID and attributes consented installs using the Google Play Install Referrer.
+        Google derives an approximate location from your IP address, and receives your device's model, system and
+        language. Analytics event data is retained for up to 14 months.
       </p>
       <p>
         The game also downloads settings from Firebase Remote Config, to test changes such as the level before which
-        the first ad between levels appears. Google processes this data for us, as our service provider.
+        the first ad between levels appears. Google processes this data for us as our service provider, and, where you
+        consent to ad measurement or personalization, shares conversion events with Google Ads to measure our campaigns.
       </p>
 
       <h3>In-app purchases (Apple StoreKit 2 &amp; Google Play Billing)</h3>
