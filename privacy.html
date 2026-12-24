@@ -139,7 +139,7 @@
     <header>
       <a class="back-link" href="index.html">&larr; studio ailiers</a>
       <h1>Privacy Policy</h1>
-      <p class="meta">studio ailiers &middot; Last updated: December 22, 2026</p>
+      <p class="meta">studio ailiers &middot; Last updated: December 24, 2026</p>
     </header>
 
     <section>
@@ -323,6 +323,100 @@
         Number Drop's TestFlight and other test builds carry the same services as its live builds, with Google's test
         ads, and send the same measures after consent, marked as coming from testers. For beta builds distributed via
         Apple TestFlight, Apple may collect crash logs and tester feedback in accordance with
+        <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's Privacy Policy</a>. For test builds
+        distributed through Google Play's testing tracks, Google may collect crash and performance data in accordance
+        with <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.
+      </p>
+
+      <h3>More about Google</h3>
+      <p>
+        To learn more about how Google processes data, please see
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use our services</a>
+        and <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section id="tiny-builders-3d">
+      <h2>Tiny Builders 3D</h2>
+      <p>
+        <strong>Tiny Builders 3D</strong> runs on iPhone, iPad and Android. It uses Google AdMob and Google UMP for
+        ads and consent, Google Analytics for Firebase and Firebase Remote Config for the game's measures and ad
+        campaign attribution, Apple StoreKit 2 (iPhone/iPad) and Google Play Billing (Android) for in-app purchases,
+        and Apple StoreKit and Google Play In-App Review for optional rating prompts. It does not use Apple Game
+        Center or Google Play Games.
+      </p>
+
+      <h3>Ads (Google AdMob)</h3>
+      <p>
+        Google AdMob serves advertisements (rewarded video ads and interstitial ads). Depending on your consent and
+        your device's settings, Google AdMob may process device identifiers (on iOS, the Identifier for Advertisers /
+        IDFA only with your permission in Apple's App Tracking Transparency prompt, otherwise the identifier for
+        vendors; on Android, the app set ID and, in Tiny Builders 3D's Google Play build, the Android advertising ID,
+        for ads only and after consent where it is required), coarse IP-based location, ad interaction data, and
+        diagnostic signals for ad delivery, frequency capping, and fraud prevention.
+      </p>
+      <p>
+        <strong>Android advertising ID:</strong> Tiny Builders 3D's Google Play build asks for it, and Google AdMob
+        uses it for ads only, after consent where it is required. The game's measures never use it, and its test
+        builds do not ask for it.
+      </p>
+
+      <h3>The game's measures &amp; attribution (Google Analytics for Firebase &amp; Firebase Remote Config)</h3>
+      <p>
+        Where consent is required (the EEA, the UK and Switzerland), the game sends nothing to Firebase until you agree
+        in Google's consent form; elsewhere it starts once the game has checked with Google that no consent is
+        required. Before then, and whenever consent is refused or withdrawn, events are dropped, never kept for later.
+        Consent Mode v2 signals (analytics storage, ad storage, ad user data, and ad personalization) follow your
+        choices in Google's consent form.
+      </p>
+      <p>
+        The events say how the game is played: levels started and finished (<code>level_start</code>,
+        <code>level_end</code>, including early milestones <code>level_1_won</code> and <code>level_3_won</code>),
+        with the level number, result, first-try flag, and play duration; the highest level reached; running out of
+        lives; visits to the shop (<code>shop_open</code>); bonuses or lives bought with coins
+        (<code>bonus_bought</code>); rewarded ads watched (<code>rewarded_watched</code>); and in-app purchases
+        completed (<code>purchase_done</code>), with the product and current level. They hold numbers and the game's
+        own short labels, never anything you type. Firebase adds its own events (<code>first_open</code>, sessions,
+        screens viewed), reads the stores' in-app purchases (<code>in_app_purchase</code>) to count them, and, through
+        its link to AdMob, reports ad impressions and earnings (<code>ad_impression</code>).
+      </p>
+      <p>
+        We use these measures both to understand how the game is played and, where you consent, to measure and improve
+        our own advertising campaigns (for example via Google Ads, Apple SKAdNetwork / Apple Ads attribution on iOS, and
+        the Google Play Install Referrer on Android). On iOS, Firebase Analytics accesses the Apple Identifier for
+        Advertisers (IDFA) only if you grant permission in Apple's App Tracking Transparency (ATT) prompt; otherwise it
+        relies on app-scoped identifiers and privacy-preserving SKAdNetwork signals. On Android, Firebase Analytics does
+        not read the Android advertising ID and attributes consented installs using the Google Play Install Referrer.
+        Google derives an approximate location from your IP address, and receives your device's model, system and
+        language. Analytics event data is retained for up to 14 months.
+      </p>
+      <p>
+        The game also downloads settings from Firebase Remote Config, to tune and test gameplay and ad pacing settings.
+        Google processes this data for us as our service provider, and, where you consent to ad measurement or
+        personalization, shares conversion events with Google Ads to measure our campaigns.
+      </p>
+
+      <h3>In-app purchases (Apple StoreKit 2 &amp; Google Play Billing)</h3>
+      <p>
+        Tiny Builders 3D offers optional in-app purchases in its Shop: 1 Day Unlimited Lives, Unlimited Lives for life,
+        and No Ads.
+      </p>
+      <ul>
+        <li>
+          <strong>iPhone &amp; iPad:</strong> All payment transactions are processed directly by Apple through the App
+          Store (StoreKit 2). studio ailiers never receives or stores your payment details.
+        </li>
+        <li>
+          <strong>Android:</strong> All payment transactions are processed directly by Google through Google Play
+          (Play Billing). studio ailiers never receives or stores your payment details.
+        </li>
+      </ul>
+
+      <h3>Test builds</h3>
+      <p>
+        Tiny Builders 3D's TestFlight and Google Play testing-track builds carry the same services as its live builds,
+        with Google's test ads, and send the same measures after consent, marked as coming from testers. For beta
+        builds distributed via Apple TestFlight, Apple may collect crash logs and tester feedback in accordance with
         <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's Privacy Policy</a>. For test builds
         distributed through Google Play's testing tracks, Google may collect crash and performance data in accordance
         with <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.
