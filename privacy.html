@@ -341,9 +341,10 @@
       <p>
         <strong>Tiny Builders 3D</strong> runs on iPhone, iPad and Android. It uses Google AdMob and Google UMP for
         ads and consent, Google Analytics for Firebase and Firebase Remote Config for the game's measures and ad
-        campaign attribution, Apple StoreKit 2 (iPhone/iPad) and Google Play Billing (Android) for in-app purchases,
-        and Apple StoreKit and Google Play In-App Review for optional rating prompts. It does not use Apple Game
-        Center or Google Play Games.
+        campaign attribution, Singular Labs, Inc. (once enabled in a store release) as its mobile measurement partner
+        for ad campaign attribution, Apple StoreKit 2 (iPhone/iPad) and Google Play Billing (Android) for in-app
+        purchases, and Apple StoreKit and Google Play In-App Review for optional rating prompts. It does not use Apple
+        Game Center or Google Play Games.
       </p>
 
       <h3>Ads (Google AdMob)</h3>
@@ -357,8 +358,9 @@
       </p>
       <p>
         <strong>Android advertising ID:</strong> Tiny Builders 3D's Google Play build asks for it, and Google AdMob
-        uses it for ads only, after consent where it is required. The game's measures never use it, and its test
-        builds do not ask for it.
+        uses it for ads only, after consent where it is required. Once Singular attribution is enabled in a store
+        release, Singular may also read it for consented ad campaign attribution on Google Play builds. Firebase
+        Analytics (the game's measures) never reads it, and test builds do not ask for it.
       </p>
 
       <h3>The game's measures &amp; attribution (Google Analytics for Firebase &amp; Firebase Remote Config)</h3>
@@ -385,7 +387,9 @@
         our own advertising campaigns (for example via Google Ads, Apple SKAdNetwork / Apple Ads attribution on iOS, and
         the Google Play Install Referrer on Android). On iOS, Firebase Analytics accesses the Apple Identifier for
         Advertisers (IDFA) only if you grant permission in Apple's App Tracking Transparency (ATT) prompt; otherwise it
-        relies on app-scoped identifiers and privacy-preserving SKAdNetwork signals. On Android, Firebase Analytics does
+        relies on app-scoped identifiers and privacy-preserving SKAdNetwork signals (once Singular attribution is enabled
+        in a store release, Singular replaces Google Analytics for Firebase as the sole SKAdNetwork 4.0 conversion-value
+        manager). On Android, Firebase Analytics does
         not read the Android advertising ID and attributes consented installs using the Google Play Install Referrer.
         Google derives an approximate location from your IP address, and receives your device's model, system and
         language. Analytics event data is retained for up to 14 months.
@@ -394,6 +398,51 @@
         The game also downloads settings from Firebase Remote Config, to tune and test gameplay and ad pacing settings.
         Google processes this data for us as our service provider, and, where you consent to ad measurement or
         personalization, shares conversion events with Google Ads to measure our campaigns.
+      </p>
+
+      <h3>Ad campaign attribution (Singular Labs, Inc.)</h3>
+      <p>
+        Once enabled in a store release, Tiny Builders 3D uses <strong>Singular Labs, Inc.</strong>
+        (<code>SingularAttribution</code>; iOS SDK 12.17.0, Android SDK 12.18.0) as its mobile measurement partner (MMP)
+        to measure and attribute ad campaigns across Meta, TikTok, Google, and Apple Ads.
+      </p>
+      <p>
+        Singular is strictly consent-first: it does not initialize or send any network request until Google UMP (in the
+        EEA, the UK, and Switzerland) and Apple's App Tracking Transparency (ATT) prompt (on iOS) have resolved and
+        analytics/measurement consent is granted. If consent is denied in the EEA, the UK, or Switzerland, zero Singular
+        network calls are made. You can withdraw consent at any time via <strong>Privacy choices</strong> in the game's
+        Options sheet (which calls <code>Singular.stopAllTracking()</code> and drops subsequent events until consent is
+        granted again), and Singular's <code>limitDataSharing</code> flag follows <code>!ad_personalization</code>.
+      </p>
+      <ul>
+        <li>
+          <strong>Device and advertising identifiers:</strong> on iOS, the Apple Identifier for Advertisers (IDFA) only
+          after permission in Apple's ATT prompt; on Android Google Play builds, the Android advertising ID (AAID), App
+          Set ID, and Google Play Install Referrer.
+        </li>
+        <li>
+          <strong>Coarse location:</strong> approximate location derived from your IP address.
+        </li>
+        <li>
+          <strong>App interaction and conversion events:</strong> <code>first_open</code> (recorded automatically on the
+          first consented launch), <code>level_1_won</code>, <code>level_3_won</code>, and
+          <code>rewarded_watched</code>.
+        </li>
+        <li>
+          <strong>Purchase history and revenue:</strong> <code>purchase_done</code> (currency, amount, and product ID)
+          for new real store purchases only, never restores.
+        </li>
+        <li>
+          <strong>iOS SKAdNetwork 4.0 conversion values:</strong> once Singular attribution is enabled in a store
+          release, Singular is the sole SKAdNetwork 4.0 conversion-value manager on iOS, replacing automatic
+          SKAdNetwork management by Google Analytics for Firebase.
+        </li>
+      </ul>
+      <p>
+        On iOS, Singular's privacy manifest (<code>SingularResources.bundle/PrivacyInfo.xcprivacy</code>) declares
+        tracking domain <code>safetrack.singular.net</code> and linked, tracking-enabled collection of Device ID (read
+        only after ATT permission). To learn more about how Singular processes data, please see
+        <a href="https://www.singular.net/privacy-policy/" rel="noopener">Singular's Privacy Policy</a>.
       </p>
 
       <h3>In-app purchases (Apple StoreKit 2 &amp; Google Play Billing)</h3>
